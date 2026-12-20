@@ -82,19 +82,6 @@ curl localhost:8080/health
 ```
 
 
-## Design notes
 
-- `ops.py` holds the logic and `server.py` is a thin MCP wrapper, so logic is unit-tested without MCP.
-- The seed data is deterministic (fixed random seed) and `payments-api` / `auth-service` are
-  deliberately noisier, so health verdicts differ between services.
-- SQLite lives in the container's `/tmp`, so data resets whenever Cloud Run starts a new instance.
-  That is fine for a demo; a real deployment would use Cloud SQL.
-- Over HTTP, DNS-rebinding protection is off unless you set `ALLOWED_HOSTS` (comma-separated
-  hostnames, e.g. your `*.run.app` host).
 
-## Ideas to extend
-
-- Add a `resolve_incident` tool behind a confirmation step (human-in-the-loop).
-- Add authentication to the HTTP endpoint.
-- Log tool calls to Cloud Logging and add a latency metric.
-- Evaluate the agent: a list of questions with expected tool calls, scored automatically.
+.
